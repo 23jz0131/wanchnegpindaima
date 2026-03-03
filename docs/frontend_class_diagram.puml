@@ -1,0 +1,57 @@
+@startuml
+top to bottom direction
+title Frontend Core Class Diagram (HJZDM)
+
+package "frontend.ui.pages" {
+  class AdminDisclosurePage
+  class ComparePage
+  class RegisterPage
+  class LoginPage
+  class Home
+  class MyTipPage
+  class ProfileSetupPage
+  class ProfilePage
+  class CommunityPage
+  class SubmitDisclosurePage
+  class NotificationPage
+  class IndexTsx
+  class AppTsx
+  class ProtectedRoute
+  class UserSidebar
+  class Header
+  class Footer
+}
+
+package "frontend.ui.models" {
+  class LoginFormData
+  class RegisterFormData
+  class Product
+  class CompareGroup
+  class DisclosureFrontend
+  class CommentFrontend
+  class NotificationFrontend
+  class PictureFrontend
+  class DisclosureSubmitForm
+  class ProfileSetupForm
+  class ProfileFrontend
+  class MyTipDisclosure
+}
+
+package "frontend.api" {
+  class UserApi
+  class GoodsApi
+  class DisclosureApi
+  class NotificationApi
+  class CategoryApi
+  class CommentApi
+  class CommonApi
+}
+
+AdminDisclosurePage --> DisclosureApi
+ComparePage --> GoodsApi
+ComparePage --> DisclosureApi
+ProfilePage --> UserApi
+SubmitDisclosurePage --> DisclosureApi
+NotificationPage --> NotificationApi
+CommunityPage --> DisclosureApi
+Header --> UserApi

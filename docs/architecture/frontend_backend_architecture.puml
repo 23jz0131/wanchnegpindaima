@@ -1,0 +1,65 @@
+@startuml
+title Frontend-Backend Architecture
+
+actor User
+
+package "Frontend (CRA)" {
+  [LoginPage] as LP
+  [App] as App
+  [API Client (api.ts)] as ApiClient
+  [setupProxy.js] as Proxy
+}
+
+package "Backend (Spring Boot)" {
+  [UserController] as UC
+  [GoodsController] as GC
+  [DisclosureController] as DC
+  [CategoryController] as CC
+  [NotificationController] as NC
+  [CommentController] as CCt
+  [UserService] as US
+  [GoodsService] as GS
+  [DisclosureService] as DS
+  [CategoryService] as CS
+  [NotificationService] as NS
+  [CommentService] as CSs
+  [UserMapper] as UM
+  [GoodsMapper] as GM
+  [DisclosureMapper] as DM
+  [CategoryMapper] as CM
+  [NotificationMapper] as NM
+  [CommentMapper] as CommM
+  [PictureMapper] as PM
+  [GoodsAttributeMapper] as GAM
+  [CategoryAttributeMapper] as CAM
+  [DisclosureCollectMapper] as DCM
+  [DisclosureLikeMapper] as DLM
+  [GoodsLikeMapper] as GLM
+  [GoodsCollectMapper] as GCM
+}
+
+User --> LP : uses
+LP --> ApiClient : calls
+ApiClient --> UC : /user/login
+ApiClient --> GC : /goods/search, /goods/compare
+GC --> GS : uses
+US --> UM : query
+DS --> DM : data access
+DS --> DCM
+DS --> DLM
+NS --> NM
+UC --> UM
+GM --> DM
+GM --> GAM
+CM --> CAM
+GM --> GCM
+GM --> GLM
+DM --> DM
+DM --> UM
+DM --> GM
+
+DB[(TiDB)] --> UM
+DB --> GM
+DB --> DM
+
+@enduml

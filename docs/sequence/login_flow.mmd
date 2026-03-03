@@ -1,0 +1,12 @@
+sequenceDiagram
+  participant User
+  participant Frontend as Front
+  participant API as API
+  participant Backend as Backend
+  User->Frontend: enters credentials
+  Frontend->API: login({username, password})
+  API->Backend: POST /user/login
+  Backend-->API: 200 token
+  API-->Frontend: {code:200, data:{token}}
+  Frontend->Frontend: localStorage.setItem('token', token)
+  Frontend->User: navigate to home

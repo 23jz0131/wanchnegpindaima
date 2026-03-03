@@ -1,0 +1,18 @@
+@startuml
+title Login Sequence (Frontend ↔ Backend)
+
+actor User
+participant Frontend as Front
+participant ApiClient as API
+participant Backend as Backend
+participant JWT as JWT
+
+User -> Front : enter credentials
+Front -> API : login({username, password})
+API -> Backend : POST /user/login
+Backend -> API : 200 with token
+API --> Front : {code:200, data:{token}}
+Frontend -> LocalStorage : store token
+Front -> User : navigate to home
+
+@enduml

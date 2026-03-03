@@ -12,7 +12,7 @@ import { userApi } from '../services/api';
 import './LoginPage.css';
 
 // 🌐 API基础URL配置
-const apiBaseUrl = process.env.REACT_APP_API_BASE_URL || 'http://localhost:8080';
+const apiBaseUrl = process.env.REACT_APP_API_BASE_URL || 'http://localhost:9090';
 
 // ================================================
 // 📊 登录表单数据接口

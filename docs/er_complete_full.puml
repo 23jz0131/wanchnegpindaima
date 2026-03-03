@@ -1,0 +1,147 @@
+@startuml
+title ER Diagram - Complete (HJZDM)
+
+entity "User" as User {
+  * id : Long
+  openid : String
+  nickname : String
+  name : String
+  phone : String
+  password : String
+  avatar : String
+  createTime : Date
+  gender : Integer
+  age : Integer
+  birthDate : Date
+  updateTime : Date
+}
+
+entity "Goods" as Goods {
+  * goodsId : Long
+  goodsName : String
+  goodsNumber : Integer
+  goodsPrice : Double
+  createTime : Date
+  updateTime : Date
+  catId : Long
+  author : Long
+  mallType : Integer
+  brand : String
+  goodsLink : String
+  imgUrl : String
+  status : Integer
+}
+
+entity "GoodsLike" as GoodsLike {
+  * id : Long
+  goodsId : Long
+  userId : Long
+  updateTime : Date
+  status : Integer
+}
+
+entity "GoodsCollect" as GoodsCollect {
+  * id : Long
+  goodsId : Long
+  userId : Long
+  updateTime : Date
+}
+
+entity "GoodsAttribute" as GoodsAttribute {
+  * id : Long
+  goodsId : Long
+  attrId : Long
+  attrValue : String
+}
+
+entity "Category" as Category {
+  * catId : Long
+  catName : String
+  catPid : Long
+  catIcon : String
+  catLevel : Integer
+}
+
+entity "CategoryAttribute" as CategoryAttribute {
+  * attrId : Long
+  catId : Long
+  attrName : String
+  attrType : String
+}
+
+entity "Disclosure" as Disclosure {
+  * disclosureId : Long
+  goodsId : Long
+  author : Long
+  createTime : Date
+  content : String
+  disclosurePrice : Double
+  imgUrl : String
+  title : String
+  link : String
+  status : Integer
+}
+
+entity "Comment" as Comment {
+  * id : Long
+  parentId : Long
+  disclosureId : Long
+  content : String
+  createTime : Date
+  author : Long
+  status : Integer
+}
+
+entity "Picture" as Picture {
+  * id : Long
+}
+
+entity "DisclosureCollect" as DisclosureCollect {
+  * id : Long
+  disclosureId : Long
+  userId : Long
+  updateTime : Date
+}
+
+entity "DisclosureLike" as DisclosureLike {
+  * id : Long
+  disclosureId : Long
+  userId : Long
+  updateTime : Date
+  status : Integer
+}
+
+entity "Notification" as Notification {
+  * id : Long
+  userId : Long
+  title : String
+  content : String
+  isRead : Integer
+  createTime : Date
+}
+
+' --------------- 关系 ---------------
+User ||--o{ GoodsLike : "likes"
+User ||--o{ GoodsCollect : "collects"
+GoodsLike }o--|| Goods : "liked_by"
+GoodsCollect }o--|| Goods : "collected_by"
+Goods ||--o{ GoodsAttribute : "has_attributes"
+
+Category ||--o{ CategoryAttribute : "defines_for"
+Goods }|--|| Category : "belongs_to"
+
+Disclosure }--|| Goods : "about"
+User ||--o{ Disclosure : "author_of"
+
+Disclosure ||--o{ Comment : "has_comments"
+User ||--o{ Comment : "author_of"
+
+User ||--o{ DisclosureLike : "likes"
+DisclosureLike }--|| Disclosure : "on"
+
+User ||--o{ DisclosureCollect : "collects"
+DisclosureCollect }--|| Disclosure : "on"
+
+Notification ||--o{ User : "to_user"
+
+@enduml

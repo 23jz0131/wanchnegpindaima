@@ -1,0 +1,71 @@
+@startuml
+title Frontend Data Models (UI DTOs)
+
+package "frontend.model" {
+  class LoginFormData {
+    + phone: string
+    + password: string
+  }
+
+  class RegisterFormData {
+    + username: string
+    + email: string
+    + password: string
+    + confirmPassword: string
+  }
+
+  class Product {
+    + id: int
+    + name: string
+    + price: float
+    + imageUrl: string
+    + platform: string
+    + originalPrice: float
+    + link: string
+    + mallType: int
+  }
+
+  class CompareGroup {
+    + goodsName: string
+    + goodsList: Product[]
+    + lowestPrice: float
+    + lowestPlatform: string
+  }
+
+  class DisclosureFrontend {
+    + disclosureId: long
+    + title: string
+    + content: string
+    + link: string
+    + disclosurePrice: double
+    + imgUrl: string
+    + createTime: string
+    + status: int
+    + author: number
+  }
+
+  class Comment {
+    + id: long
+    + parentId: long
+    + disclosureId: long
+    + content: string
+    + createTime: string
+    + author: long
+    + status: int
+  }
+
+  class Notification {
+    + id: long
+    + userId: long
+    + title: string
+    + content: string
+    + isRead: int
+    + createTime: string
+  }
+
+  class Picture {
+    + id: long
+  }
+}
+
+ProductionNote: This diagram focuses on frontend data models (DTOs and UI state) used by the React app to communicate with the backend.

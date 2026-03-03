@@ -1,0 +1,124 @@
+erDiagram
+  USER {
+    bigint id PK
+    varchar openid
+    varchar nickname
+    varchar name
+    varchar phone
+    varchar password
+    varchar avatar
+    date createTime
+    int gender
+    int age
+    date birthDate
+    date updateTime
+  }
+  GOODS {
+    bigint goodsId PK
+    varchar goodsName
+    int goodsNumber
+    decimal goodsPrice
+    date createTime
+    date updateTime
+    bigint catId
+    bigint author
+    int mallType
+    varchar brand
+    varchar goodsLink
+    varchar imgUrl
+    int status
+  }
+  GOODS_LIKE {
+    bigint id PK
+    bigint goodsId
+    bigint userId
+    date updateTime
+    int status
+  }
+  GOODS_COLLECT {
+    bigint id PK
+    bigint goodsId
+    bigint userId
+    date updateTime
+  }
+  GOODS_ATTRIBUTE {
+    bigint id PK
+    bigint goodsId
+    bigint attrId
+    varchar attrValue
+  }
+  CATEGORY {
+    bigint catId PK
+    varchar catName
+    bigint catPid
+    varchar catIcon
+    int catLevel
+  }
+  CATEGORY_ATTRIBUTE {
+    bigint attrId PK
+    bigint catId
+    varchar attrName
+    varchar attrType
+  }
+  DISCLOSURE {
+    bigint disclosureId PK
+    bigint goodsId
+    bigint author
+    date createTime
+    text content
+    double disclosurePrice
+    varchar imgUrl
+    varchar title
+    varchar link
+    int status
+  }
+  COMMENT {
+    bigint id PK
+    bigint parentId
+    bigint disclosureId
+    text content
+    date createTime
+    bigint author
+    int status
+  }
+  PICTURE {
+    bigint id PK
+  }
+  DISCLOSURE_COLLECT {
+    bigint id PK
+    bigint disclosureId
+    bigint userId
+    date updateTime
+  }
+  DISCLOSURE_LIKE {
+    bigint id PK
+    bigint disclosureId
+    bigint userId
+    date updateTime
+    int status
+  }
+  NOTIFICATION {
+    bigint id PK
+    bigint userId
+    varchar title
+    varchar content
+    int isRead
+    date createTime
+  }
+
+  USER ||--o{ GOODS_LIKE : "likes"
+  USER ||--o{ GOODS_COLLECT : "collects"
+  GOODS ||--o{ GOODS_LIKE : "liked_by"
+  GOODS ||--o{ GOODS_COLLECT : "collected_by"
+  GOODS ||--o{ GOODS_ATTRIBUTE : "has_attributes"
+  CATEGORY ||--o{ CATEGORY_ATTRIBUTE : "defines_for"
+  GOODS }|--|| CATEGORY : "belongs_to"
+  DISCLOSURE }--|| GOODS : "about"
+  USER ||--o{ DISCLOSURE : "author_of"
+  DISCLOSURE ||--o{ COMMENT : "has_comments"
+  USER ||--o{ COMMENT : "author_of"
+  USER ||--o{ DISCLOSURE_LIKE : "likes"
+  DISCLOSURE_LIKE }--|| DISCLOSURE : "on"
+  USER ||--o{ DISCLOSURE_COLLECT : "collects"
+  DISCLOSURE_COLLECT }--|| DISCLOSURE : "on"
+  NOTIFICATION ||--o{ USER : "to_user"

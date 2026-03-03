@@ -1,0 +1,36 @@
+@startuml
+top to bottom direction
+scale 0.9
+skinparam packagePadding 6
+skinparam classFontSize 12
+title Frontend Models With Attributes (HJZDM) - Part1
+
+package "frontend.ui.models" {
+  class LoginFormData {
+    + phone: string
+    + password: string
+  }
+  class RegisterFormData {
+    + username: string
+    + email: string
+    + password: string
+    + confirmPassword: string
+  }
+  class Product {
+    + id: long
+    + goodsName: string
+    + goodsPrice: double
+    + originalPrice: double
+    + imageUrl: string
+    + platform: string
+    + link: string
+    + mallType: int
+  }
+  class CompareGroup {
+    + goodsName: string
+    + goodsList: Product[]
+    + lowestPrice: double
+    + lowestPlatform: string
+  }
+}
+@endumuml

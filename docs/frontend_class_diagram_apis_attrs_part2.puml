@@ -1,0 +1,11 @@
+@startuml
+top to bottom direction
+title Frontend APIs With Attributes (HJZDM) - Part2
+
+package "frontend.api" {
+  class NotificationApi { + getList(pageNum: int, pageSize: int): Promise<any> }
+  class CategoryApi { + getList(): Promise<any>; + getAttributes(catId: int): Promise<any> }
+  class CommentApi { + addComment(data: { disclosureId: number; content: string }): Promise<any> }
+  class CommonApi { + uploadFile(file: File): Promise<any> }
+}
+@enduml

@@ -1,0 +1,76 @@
+@startuml
+title Frontend 17 TSX - Class Diagram
+
+package "frontend.ui.pages" {
+  class AdminDisclosurePage
+  class ComparePage
+  class RegisterPage
+  class LoginPage
+  class Home
+  class MyTipPage
+  class ProfileSetupPage
+  class ProfilePage
+  class CommunityPage
+  class SubmitDisclosurePage
+  class NotificationPage
+  class IndexTsx
+  class AppTsx
+  class ProtectedRoute
+  class UserSidebar
+  class Header
+  class Footer
+}
+
+package "frontend.ui.models" {
+  class LoginFormData { +phone: String +password: String }
+  class RegisterFormData { +username: String +email: String +password: String +confirmPassword: String }
+  class Product { +id: Long +goodsName: String +goodsPrice: Double +goodsLink: String +imgUrl: String +mallType: Integer }
+  class CompareGroup { +goodsName: String +goodsList: Product[] +lowestPrice: Double +lowestPlatform: String }
+  class DisclosureFrontend { +disclosureId: Long +title: String +content: String +link: String +disclosurePrice: Double +imgUrl: String +createTime: String +status: int +author: Long }
+  class CommentFrontend { +id: Long +disclosureId: Long +content: String +createTime: String +author: Long +status: int }
+  class NotificationFrontend { +id: Long +userId: Long +title: String +content: String +isRead: int +createTime: String }
+  class PictureFrontend { +id: Long }
+  class DisclosureSubmitForm { +title: String +content: String +link: String +disclosurePrice: Double +imgUrl: String }
+  class ProfileSetupForm { +selectedAvatar: String +nickname: String +gender: Integer +birthDate: String }
+  class ProfileFrontend { +id: Long +name: String +nickname: String +avatar: String +gender: Integer +birthDate: String }
+  class MyTipDisclosure { +disclosureId: Long +title: String }
+}
+
+package "frontend.api.interfaces" {
+  class UserApi
+  class GoodsApi
+  class DisclosureApi
+  class NotificationApi
+  class CategoryApi
+  class CommentApi
+  class CommonApi
+}
+
+package "frontend" {
+  class AppTsx
+  class IndexTsx
+  class ProtectedRoute
+}
+
+group "关系" {
+  AdminDisclosurePage --> DisclosureFrontend
+  AdminDisclosurePage --> DisclosureSubmitForm
+  ComparePage --> Product
+  ComparePage --> CompareGroup
+  Home --> Product
+  MyTipPage --> DisclosureFrontend
+  MyTipPage --> MyTipDisclosure
+  ProfilePage --> ProfileFrontend
+  SubmitDisclosurePage --> DisclosureSubmitForm
+  NotificationPage --> NotificationFrontend
+  CommunityPage --> DisclosureFrontend
+  CommunityPage --> CommentFrontend
+  Header --> ProfileFrontend
+  UserSidebar --> NotificationFrontend
+  AppTsx -- AppTsx
+  IndexTsx -- AppTsx
+  ProtectedRoute --> AppTsx
+  Footer --> AppTsx
+}
+
+@enduml

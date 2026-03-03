@@ -1,0 +1,53 @@
+classDiagram
+title Frontend Core Class Diagram (HJZDM)
+
+%% Pages / Components
+class AdminDisclosurePage
+class ComparePage
+class RegisterPage
+class LoginPage
+class Home
+class MyTipPage
+class ProfileSetupPage
+class ProfilePage
+class CommunityPage
+class SubmitDisclosurePage
+class NotificationPage
+class IndexTsx
+class AppTsx
+class ProtectedRoute
+class UserSidebar
+class Header
+class Footer
+
+%% Frontend Models
+class LoginFormData
+class RegisterFormData
+class Product
+class CompareGroup
+class DisclosureFrontend
+class CommentFrontend
+class NotificationFrontend
+class PictureFrontend
+class DisclosureSubmitForm
+class ProfileSetupForm
+class ProfileFrontend
+class MyTipDisclosure
+
+%% Frontend APIs
+class UserApi
+class GoodsApi
+class DisclosureApi
+class NotificationApi
+class CategoryApi
+class CommentApi
+class CommonApi
+
+AdminDisclosurePage --> DisclosureApi
+ComparePage --> GoodsApi
+ComparePage --> DisclosureApi
+ProfilePage --> UserApi
+SubmitDisclosurePage --> DisclosureApi
+NotificationPage --> NotificationApi
+CommunityPage --> DisclosureApi
+Header --> UserApi

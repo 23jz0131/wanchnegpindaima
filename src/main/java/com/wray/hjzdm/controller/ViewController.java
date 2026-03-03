@@ -1,6 +1,5 @@
 package com.wray.hjzdm.controller;
 
-import org.springframework.boot.web.servlet.error.ErrorController;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 
@@ -9,22 +8,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
  * 实现 SPA (Single Page Application) 的路由支持
  */
 @Controller
-public class ViewController implements ErrorController {
+public class ViewController {
 
-    private static final String PATH = "/error";
-
-    @RequestMapping(value = PATH)
-    public String error() {
-        return "forward:/index.html";
-    }
-
-    @Override
-    public String getErrorPath() {
-        return PATH;
-    }
-    
     /**
-     * 捕获所有非API路径
+     * 捕获所有非 API 路径
      * 注意：不要与 @RestController 的路径冲突
      */
     @RequestMapping(value = {

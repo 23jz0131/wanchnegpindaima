@@ -1,0 +1,133 @@
+@startuml
+top to bottom direction
+title Frontend Core Class Diagram With Attributes (HJZDM)
+
+package "frontend.ui.pages" {
+  class AdminDisclosurePage {
+    + activeTab: string
+    + loading: boolean
+    + submittingId: number
+    + error: string
+    + items: Disclosure[]
+    + expandedId: number
+    + selectedImages: Record<number, string>
+  }
+  class ComparePage {
+    + query: string
+    + results: Product[]
+  }
+  class RegisterPage {
+    + formData: RegisterFormData
+    + loading: boolean
+    + error: string
+  }
+  class LoginPage {
+    + formData: LoginFormData
+    + loading: boolean
+    + error: string
+  }
+  class Home { + placeholder: string }
+  class MyTipPage { + tipList: MyTipDisclosure[] }
+  class ProfileSetupPage {
+    + step: int
+    + selectedAvatar: string
+    + nickname: string
+    + gender: int
+    + birthDate: string
+  }
+  class ProfilePage {
+    + profile: ProfileFrontend
+  }
+  class CommunityPage { + posts: DisclosureFrontend[] }
+  class SubmitDisclosurePage { + form: DisclosureSubmitForm }
+  class NotificationPage { + notifications: NotificationFrontend[] }
+  class IndexTsx
+  class AppTsx
+  class ProtectedRoute
+  class UserSidebar
+  class Header
+  class Footer
+}
+
+package "frontend.ui.models" {
+  class LoginFormData {
+    + phone: string
+    + password: string
+  }
+  class RegisterFormData {
+    + username: string
+    + email: string
+    + password: string
+    + confirmPassword: string
+  }
+  class Product {
+    + id: long
+    + goodsName: string
+    + goodsPrice: double
+    + imageUrl: string
+    + platform: string
+    + originalPrice: double
+    + link: string
+    + mallType: int
+  }
+  class CompareGroup {
+    + goodsName: string
+    + goodsList: Product[]
+    + lowestPrice: double
+    + lowestPlatform: string
+  }
+  class DisclosureFrontend {
+    + disclosureId: long
+    + title: string
+    + content: string
+    + link: string
+    + disclosurePrice: double
+    + imgUrl: string
+    + createTime: string
+    + status: int
+    + author: long
+  }
+  class CommentFrontend {
+    + id: long
+    + disclosureId: long
+    + content: string
+    + createTime: string
+    + author: long
+    + status: int
+  }
+  class NotificationFrontend {
+    + id: long
+    + userId: long
+    + title: string
+    + content: string
+    + isRead: int
+    + createTime: string
+  }
+  class PictureFrontend { + id: long }
+  class DisclosureSubmitForm { + title: string; + content: string; + link: string; + disclosurePrice: double; + imgUrl: string }
+  class ProfileSetupForm { + selectedAvatar: string; + nickname: string; + gender: int; + birthDate: string }
+  class ProfileFrontend { + id: long; + name: string; + nickname: string; + avatar: string; + gender: int; + birthDate: string }
+  class MyTipDisclosure { + disclosureId: long; + title: string }
+}
+
+package "frontend.api" {
+  class UserApi
+  class GoodsApi
+  class DisclosureApi
+  class NotificationApi
+  class CategoryApi
+  class CommentApi
+  class CommonApi
+}
+
+' Relationships (示意)
+AdminDisclosurePage --> DisclosureApi
+ComparePage --> GoodsApi
+ComparePage --> DisclosureApi
+ProfilePage --> UserApi
+SubmitDisclosurePage --> DisclosureApi
+NotificationPage --> NotificationApi
+CommunityPage --> DisclosureApi
+Header --> UserApi
+
+@enduml

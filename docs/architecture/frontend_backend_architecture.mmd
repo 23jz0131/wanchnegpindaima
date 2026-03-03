@@ -1,0 +1,60 @@
+graph TD
+  subgraph Frontend
+    LP(LoginPage)
+    App(App)
+    API(API_Client)
+    Proxy(setupProxy.js)
+  end
+
+  subgraph Backend
+    UC(UserController)
+    GC(GoodsController)
+    DC(DisclosureController)
+    CC(CategoryController)
+    NC(NotificationController)
+    CCt(CommentController)
+    US(UserService)
+    GS(GoodsService)
+    DS(DisclosureService)
+    CS(CategoryService)
+    NS(NotificationService)
+    Cmt(CommentService)
+    UM(UserMapper)
+    GM(GoodsMapper)
+    DM(DisclosureMapper)
+    CM(CategoryMapper)
+    NM(NotificationMapper)
+    CoM(CommentMapper)
+    PM(PictureMapper)
+    GAM(GoodsAttributeMapper)
+    CAM(CategoryAttributeMapper)
+    DCM(DisclosureCollectMapper)
+    DLM(DisclosureLikeMapper)
+    GLM(GoodsLikeMapper)
+    GCM(GoodsCollectMapper)
+  end
+
+  User --> LP
+ LP --> API
+ API --> UC
+ API --> GC
+ GC --> GM
+ GC --> GCM
+ GM --> DM
+ DM --> UM
+ CAM --> CM
+ US --> UM
+ DS --> DM
+ DS --> DCM
+ DS --> DLM
+ NS --> NM
+ UC --> UM
+ PM --> DM
+ GM --> PM
+ GM --> GAM
+ CM --> CAM
+ GCM --> GM
+ DM --> GM
+ DB[(TiDB)] --> UM
+ DB --> GM
+ DB --> DM

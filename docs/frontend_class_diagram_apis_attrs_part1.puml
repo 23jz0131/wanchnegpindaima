@@ -1,0 +1,19 @@
+@startuml
+top to bottom direction
+title Frontend APIs With Attributes (HJZDM) - Part1
+
+package "frontend.api" {
+  class UserApi {
+    + login(username: string, password: string): Promise<any>
+    + getProfile(): Promise<any>
+  }
+  class GoodsApi {
+    + searchGoods(query: string, attrFilters?: Record<string, string>, catId?: number): Promise<any>
+  }
+  class DisclosureApi {
+    + submit(data: { title: string; content: string; images?: string[] }): Promise<any>
+    + queryPendingList(data: { pageNum: number; pageSize: number }): Promise<any>
+    + queryPublicList(data: { pageNum: number; pageSize: number }): Promise<any>
+  }
+}
+@enduml

@@ -1,0 +1,242 @@
+@startuml
+top to bottom direction
+scale 0.9
+skinparam packagePadding 6
+skinparam classFontSize 12
+title Backend Core Diagram With Attributes (HJZDM)
+
+package "backend.entity" {
+  class User {
+    + id: Long
+    + openid: String
+    + nickname: String
+    + name: String
+    + phone: String
+    + password: String
+    + avatar: String
+    + createTime: Date
+    + gender: Integer
+    + age: Integer
+    + birthDate: Date
+    + updateTime: Date
+  }
+
+  class Goods {
+    + goodsId: Long
+    + goodsName: String
+    + goodsNumber: Integer
+    + goodsPrice: Double
+    + createTime: Date
+    + updateTime: Date
+    + catId: Long
+    + author: Long
+    + mallType: Integer
+    + brand: String
+    + goodsLink: String
+    + imgUrl: String
+    + status: Integer
+    + likeCount: Long
+    + collectCount: Long
+  }
+
+  class GoodsLike {
+    + id: Long
+    + goodsId: Long
+    + userId: Long
+    + updateTime: Date
+    + status: Integer
+  }
+
+  class GoodsCollect {
+    + id: Long
+    + goodsId: Long
+    + userId: Long
+    + updateTime: Date
+  }
+
+  class GoodsAttribute {
+    + id: Long
+    + goodsId: Long
+    + attrId: Long
+    + attrValue: String
+  }
+
+  class Category {
+    + catId: Long
+    + catName: String
+    + catPid: Long
+    + catIcon: String
+    + catLevel: Integer
+  }
+
+  class CategoryAttribute {
+    + attrId: Long
+    + catId: Long
+    + attrName: String
+    + attrType: String
+  }
+
+  class Disclosure {
+    + disclosureId: Long
+    + goodsId: Long
+    + author: Long
+    + createTime: Date
+    + content: String
+    + disclosurePrice: Double
+    + imgUrl: String
+    + title: String
+    + link: String
+    + status: Integer
+  }
+
+  class Comment {
+    + id: Long
+    + parentId: Long
+    + disclosureId: Long
+    + content: String
+    + createTime: Date
+    + author: Long
+    + status: Integer
+  }
+
+  class Notification {
+    + id: Long
+    + userId: Long
+    + title: String
+    + content: String
+    + isRead: Integer
+    + createTime: Date
+  }
+
+  class Picture {
+    + id: Long
+  }
+
+  class DisclosureCollect {
+    + id: Long
+    + disclosureId: Long
+    + userId: Long
+    + updateTime: Date
+  }
+
+  class DisclosureLike {
+    + id: Long
+    + disclosureId: Long
+    + userId: Long
+    + updateTime: Date
+    + status: Integer
+  }
+}
+
+package "backend.dto" {
+  class LocalLoginDTO {
+    + username: String
+    + password: String
+  }
+  class UserLoginDTO {
+    + username: String
+    + password: String
+  }
+  class UserRegisterDTO {
+    + username: String
+    + email: String
+    + password: String
+    + confirmPassword: String
+  }
+  class OperateDTO {
+    + userId: Long
+    + targetId: Long
+    + operation: String
+    + value: String
+  }
+  class QueryDTO {
+    + pageNum: int
+    + pageSize: int
+    + userId: Long
+  }
+}
+
+package "backend.mapper" {
+  interface GoodsMapper
+  interface GoodsLikeMapper
+  interface GoodsCollectMapper
+  interface GoodsAttributeMapper
+  interface CategoryMapper
+  interface CategoryAttributeMapper
+  interface DisclosureMapper
+  interface DisclosureCollectMapper
+  interface DisclosureLikeMapper
+  interface CommentMapper
+  interface NotificationMapper
+  interface UserMapper
+  interface PictureMapper
+}
+
+package "backend.service" {
+  interface GoodsService
+  class GoodsServiceImpl
+  interface CategoryService
+  class CategoryServiceImpl
+  interface DisclosureService
+  class DisclosureServiceImpl
+  interface NotificationService
+  class NotificationServiceImpl
+  interface UserService
+  class UserServiceImpl
+  interface CommentService
+  class CommentServiceImpl
+}
+
+package "backend.controller" {
+  class UserController
+  class GoodsController
+  class DisclosureController
+  class CategoryController
+  class NotificationController
+  class CommentController
+}
+
+' =========================
+' RELATIONSHIPS (Backend)
+' =========================
+UserController --> UserService
+UserService --> UserMapper
+
+GoodsController --> GoodsService
+GoodsService --> GoodsMapper
+GoodsService --> GoodsLikeMapper
+GoodsService --> GoodsCollectMapper
+GoodsService --> GoodsAttributeMapper
+
+DisclosureController --> DisclosureService
+DisclosureService --> DisclosureMapper
+DisclosureService --> DisclosureCollectMapper
+DisclosureService --> DisclosureLikeMapper
+
+CategoryController --> CategoryService
+CategoryService --> CategoryMapper
+CategoryService --> CategoryAttributeMapper
+
+NotificationController --> NotificationService
+NotificationService --> NotificationMapper
+
+CommentController --> CommentService
+CommentService --> CommentMapper
+
+' Entity relationships
+User "1" -- "*" Goods : author
+Goods "1" -- "*" GoodsLike
+Goods "1" -- "*" GoodsCollect
+Goods "1" -- "*" GoodsAttribute
+Category "1" -- "*" CategoryAttribute
+Goods "1" -- "1" Category : belongs_to
+Disclosure "1" -- "1" Goods : about
+Disclosure "1" -- "1" User : author
+Disclosure "1" -- "*" Comment
+Disclosure "1" -- "*" DisclosureLike
+Disclosure "1" -- "*" DisclosureCollect
+Notification "1" -- "*" User
+Picture "1" -- "*" Disclosure
+DisclosureCollect -- "*" User
+DisclosureLike -- "*" User
+@enduml

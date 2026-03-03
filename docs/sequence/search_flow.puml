@@ -1,0 +1,16 @@
+@startuml
+title Search Flow (Frontend ↔ Backend)
+
+actor User
+participant Frontend as Front
+participant API as API
+participant Backend as Backend
+
+User -> Front: enters query
+Front -> API: searchGoods(query)
+API -> Backend: POST /goods/search
+Backend -> API: returns list of Goods
+API --> Front: results
+Front -> User: render results
+
+@enduml
